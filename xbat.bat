@@ -24,6 +24,11 @@ echo. >> %LOGFILE%
 echo Processing dwh files >> %LOGFILE%
 echo --- !TIME! >> %LOGFILE%
 aws s3 cp --recursive c:\aws\dwh\ s3://optimac/dwh --exact-timestamps --cli-connect-timeout 10 >> "%LOGFILE%" 2>&1
+
+if errorlevel 1 (
+    echo !!! ERROR during upload DWH files !!! >>"%LOGFILE%"
+)
+
 echo !TIME! --- >> %LOGFILE%
 
 echo. >> %LOGFILE%
